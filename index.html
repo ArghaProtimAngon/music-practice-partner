@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Practice Partner</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">♫</span> Music Practice Partner</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Practice room</h1><p>Play at your pace. Your partner steps back as you improve.</p></div>
+    <label class="button import">Import MusicXML<input id="file" type="file" accept=".xml,.musicxml"></label>
+  </section>
+  <p id="notice" role="status" hidden></p>
+  <div class="layout">
+    <section class="card studio" aria-labelledby="title">
+      <div class="studio-top"><div><h2 id="title"></h2><p id="range"></p></div><label class="tempo">Starting tempo <select id="tempo"><option>60</option><option selected>80</option><option>100</option><option>120</option></select> BPM</label></div>
+      <div class="score-controls"><p id="score-hint">Select a bar to practice it on its own.</p><button id="all">Select whole piece</button></div>
+      <div id="score" class="score" role="group" aria-label="Practice score" aria-describedby="score-hint"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="actions"><button id="start" class="primary">Start practice</button><button id="solo">Play solo</button><button id="help">Restore help <kbd>Esc</kbd></button></div>
+      <div class="instrument"><div class="instrument-label"><h3>Keyboard</h3><span id="timing-cue">Red: wait · Green: press</span></div><div id="piano" class="piano"></div><div class="octaves"><button id="down" aria-label="Lower octave">−</button><span id="octave"></span><button id="up" aria-label="Raise octave">+</button></div></div>
+    </section>
+    <aside>
+      <section class="card side"><h2>Review queue</h2><p>Bars due for practice</p><div id="queue"></div></section>
+      <section class="card side feedback"><h2>Last attempt</h2><div id="results" aria-live="polite"><p>Play a bar to see your note and timing feedback.</p></div></section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
+
